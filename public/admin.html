@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SA Parties - Admin Central</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <style>
+      :root {
+        --pink-primary: #e0218a;
+        --pink-dark: #ad0a69;
+        --pink-light: #fff1f8;
+        --pink-soft: #fbdcee;
+        --yellow-accent: #ffd93d;
+        --blue-accent: #4fc3f7;
+        --ink: #2a1b2e;
+        --ink-soft: #8c7a92;
+        --radius-lg: 20px;
+        --radius-md: 14px;
+        --shadow-soft: 0 10px 30px -14px rgba(173, 10, 105, 0.28);
+        --shadow-hover: 0 18px 38px -12px rgba(173, 10, 105, 0.35);
+      }
+
+      * { scroll-behavior: smooth; }
+
+      body {
+        font-family: "Inter", sans-serif;
+        color: var(--ink);
+        background-color: var(--pink-light);
+        background-image:
+          radial-gradient(rgba(224, 33, 138, 0.07) 1.5px, transparent 1.5px),
+          radial-gradient(rgba(79, 195, 247, 0.06) 1.5px, transparent 1.5px);
+        background-size: 42px 42px, 64px 64px;
+        background-position: 0 0, 22px 28px;
+        min-height: 100vh;
+      }
+
+      h1, h2, h3, h4, h5, .brand-text, .section-title {
+        font-family: "Poppins", sans-serif;
+      }
+
+      /* ============ Navbar ============ */
+      .navbar-shop {
+        background: #ffffff;
+        padding: 0.75rem 0;
+        box-shadow: 0 4px 24px -10px rgba(173, 10, 105, 0.18);
+        position: sticky;
+        top: 0;
+        z-index: 1030;
+      }
+      .brand-logo-img {
+        height: 46px;
+        width: 46px;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(224, 33, 138, 0.3);
+      }
+      .brand-text {
+        font-weight: 800;
+        font-size: 1.4rem;
+        letter-spacing: -0.01em;
+        line-height: 1.1;
+        color: var(--ink);
+      }
+      .brand-text .accent { color: var(--pink-primary); }
+      .brand-tagline {
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      .btn-back {
+        border: 1.5px solid var(--pink-primary);
+        color: var(--pink-primary);
+        background: transparent;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        padding: 0.5rem 1.15rem;
+        transition: all 0.25s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+      .btn-back:hover {
+        background: var(--pink-primary);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      /* ============ Sidebar Custom Navigation ============ */
+      .nav-card {
+        background: #fff;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+        padding: 1.25rem;
+      }
+      .nav-link-pink {
+        color: var(--ink);
+        padding: 12px 16px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-weight: 600;
+        margin-bottom: 6px;
+        transition: all 0.25s ease;
+      }
+      .nav-link-pink:hover, .nav-link-pink.active {
+        background: var(--pink-light);
+        color: var(--pink-primary);
+      }
+
+      /* ============ Login Section ============ */
+      #login-box {
+        max-width: 440px;
+        margin: 0 auto;
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+      }
+      .login-card {
+        background: #fff;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+      }
+      .login-card-header {
+        background: linear-gradient(120deg, var(--pink-primary) 0%, #c81d80 55%, var(--pink-dark) 100%);
+        padding: 2rem 2rem 1.75rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .login-card-header::before {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        width: 160px;
+        height: 160px;
+        top: -70px;
+        right: -40px;
+      }
+      .login-card-header::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 217, 61, 0.12);
+        width: 100px;
+        height: 100px;
+        bottom: -50px;
+        left: 20px;
+      }
+      .login-card-header h3 {
+        color: #fff;
+        font-weight: 800;
+        font-size: 1.5rem;
+        margin: 0.6rem 0 0.3rem;
+        position: relative;
+        z-index: 1;
+      }
+      .login-card-header p {
+        color: rgba(255,255,255,0.8);
+        font-size: 0.85rem;
+        margin: 0;
+        position: relative;
+        z-index: 1;
+      }
+      .login-icon-circle {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.18);
+        border: 2px solid rgba(255,255,255,0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 0.75rem;
+        font-size: 1.6rem;
+        color: var(--yellow-accent);
+        position: relative;
+        z-index: 1;
+      }
+      .login-card-body { padding: 1.75rem 2rem 2rem; }
+      .form-label {
+        font-weight: 600;
+        font-size: 0.82rem;
+        letter-spacing: 0.04em;
+        color: var(--ink-soft);
+        text-transform: uppercase;
+        margin-bottom: 0.4rem;
+      }
+      .form-control-pink {
+        border: 1.5px solid var(--pink-soft);
+        border-radius: 12px;
+        padding: 0.65rem 1rem;
+        font-size: 0.95rem;
+        color: var(--ink);
+        background: var(--pink-light);
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        width: 100%;
+      }
+      .form-control-pink:focus {
+        outline: none;
+        border-color: var(--pink-primary);
+        box-shadow: 0 0 0 0.2rem rgba(224, 33, 138, 0.14);
+        background: #fff;
+      }
+      .form-control-pink::placeholder { color: var(--ink-soft); }
+      .btn-login {
+        background: linear-gradient(135deg, var(--pink-primary), var(--pink-dark));
+        border: none;
+        color: #fff;
+        font-weight: 700;
+        border-radius: 12px;
+        padding: 0.75rem;
+        font-size: 1rem;
+        width: 100%;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        font-family: "Poppins", sans-serif;
+        letter-spacing: 0.01em;
+      }
+      .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+      }
+      .login-note {
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+        text-align: center;
+        margin-top: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+      }
+
+      /* ============ Admin Dashboard ============ */
+      #admin-dashboard { display: none; }
+
+      .admin-hero {
+        background: linear-gradient(120deg, var(--pink-primary) 0%, #c81d80 55%, var(--pink-dark) 100%);
+        color: #fff;
+        padding: 2.25rem 0 2.5rem;
+        border-radius: 0 0 36px 36px;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 2.5rem;
+      }
+      .admin-hero::before {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.08);
+        width: 220px;
+        height: 220px;
+        top: -100px;
+        right: -50px;
+      }
+      .admin-hero::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 217, 61, 0.1);
+        width: 140px;
+        height: 140px;
+        bottom: -70px;
+        right: 18%;
+      }
+      .admin-hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        background: rgba(255,255,255,0.14);
+        border: 1px solid rgba(255,255,255,0.28);
+        padding: 0.35rem 0.9rem;
+        border-radius: 50px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        margin-bottom: 0.75rem;
+      }
+      .admin-hero h1 {
+        font-weight: 800;
+        font-size: clamp(1.5rem, 3vw, 2.1rem);
+        margin: 0 0 0.4rem;
+        line-height: 1.2;
+      }
+      .admin-hero h1 .highlight { color: var(--yellow-accent); }
+      .admin-hero p {
+        color: rgba(255,255,255,0.82);
+        font-size: 0.95rem;
+        margin: 0;
+      }
+      .btn-logout {
+        border: 1.5px solid rgba(255,255,255,0.5);
+        color: #fff;
+        background: rgba(255,255,255,0.12);
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        padding: 0.5rem 1.15rem;
+        transition: all 0.25s ease;
+        backdrop-filter: blur(6px);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+      .btn-logout:hover {
+        background: rgba(255,255,255,0.25);
+        color: #fff;
+        transform: translateY(-2px);
+      }
+
+      /* ============ Section title ============ */
+      .section-title {
+        font-weight: 800;
+        position: relative;
+        padding-bottom: 0.65rem;
+        margin-bottom: 0.4rem;
+      }
+      .section-title::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 52px;
+        height: 5px;
+        border-radius: 4px;
+        background: linear-gradient(90deg, var(--pink-primary), var(--yellow-accent));
+      }
+      .section-subtitle {
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+        margin-bottom: 1.75rem;
+      }
+
+      /* ============ Cards & Forms ============ */
+      .panel-card {
+        background: #fff;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+        overflow: hidden;
+      }
+      .panel-card-header {
+        background: linear-gradient(135deg, var(--pink-primary), var(--pink-dark));
+        color: #fff;
+        padding: 1.1rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .panel-card-header h4 {
+        margin: 0;
+        font-weight: 700;
+        font-size: 1.05rem;
+      }
+      .panel-card-body { padding: 1.5rem; }
+
+      .form-floating > .form-control,
+      .form-floating > textarea.form-control {
+        border: 1.5px solid var(--pink-soft);
+        border-radius: 12px;
+        background: var(--pink-light);
+      }
+      .form-floating > .form-control:focus {
+        border-color: var(--pink-primary);
+        box-shadow: 0 0 0 0.2rem rgba(224, 33, 138, 0.14);
+        background: #fff;
+      }
+      .form-floating > label { color: var(--ink-soft); }
+      textarea.form-control { min-height: 88px; }
+
+      .file-upload-area {
+        border: 2px dashed var(--pink-soft);
+        border-radius: 12px;
+        background: var(--pink-light);
+        padding: 1.25rem;
+        text-align: center;
+        transition: border-color 0.2s ease, background 0.2s ease;
+        cursor: pointer;
+        position: relative;
+      }
+      .file-upload-area:hover,
+      .file-upload-area.dragover {
+        border-color: var(--pink-primary);
+        background: #fdeef6;
+      }
+      .file-upload-area input[type="file"] {
+        position: absolute;
+        inset: 0;
+        opacity: 0;
+        cursor: pointer;
+        width: 100%;
+        height: 100%;
+      }
+      .file-upload-area .upload-icon {
+        font-size: 1.8rem;
+        color: var(--pink-primary);
+        display: block;
+        margin-bottom: 0.4rem;
+      }
+      .file-upload-area .upload-text {
+        font-size: 0.85rem;
+        color: var(--ink-soft);
+        font-weight: 500;
+      }
+      .file-upload-area .file-name {
+        font-size: 0.82rem;
+        color: var(--pink-primary);
+        font-weight: 600;
+        margin-top: 0.4rem;
+      }
+
+      .btn-upload {
+        background: linear-gradient(135deg, var(--pink-primary), var(--pink-dark));
+        border: none;
+        color: #fff;
+        font-weight: 700;
+        border-radius: 12px;
+        padding: 0.75rem;
+        font-size: 0.95rem;
+        width: 100%;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        font-family: "Poppins", sans-serif;
+      }
+      .btn-upload:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+        color: #fff;
+      }
+
+      /* ============ Inventory & Order Row Items ============ */
+      .inventory-item {
+        background: var(--pink-light);
+        border: 1px solid var(--pink-soft);
+        border-radius: var(--radius-md);
+        padding: 0.9rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        transition: box-shadow 0.2s ease, transform 0.2s ease;
+      }
+      .inventory-item:hover {
+        box-shadow: 0 6px 18px -8px rgba(173, 10, 105, 0.22);
+        transform: translateY(-2px);
+      }
+      .inventory-img {
+        width: 56px;
+        height: 56px;
+        object-fit: cover;
+        border-radius: 10px;
+        flex-shrink: 0;
+        border: 2px solid var(--pink-soft);
+      }
+      .inventory-name {
+        font-weight: 700;
+        font-size: 0.95rem;
+        color: var(--ink);
+        margin: 0 0 0.15rem;
+        font-family: "Poppins", sans-serif;
+      }
+      .inventory-meta {
+        font-size: 0.8rem;
+        color: var(--ink-soft);
+        font-weight: 500;
+      }
+      .inventory-meta .price { color: var(--pink-primary); font-weight: 700; }
+      
+      /* Order Cards custom styles */
+      .order-box {
+        background: #fff;
+        border: 1px solid var(--pink-soft);
+        border-radius: var(--radius-md);
+        padding: 1.25rem;
+        margin-bottom: 1rem;
+        box-shadow: 0 4px 12px rgba(173,10,105,0.03);
+      }
+
+      /* ============ Section Pane Switcher ============ */
+      .section-pane { display: none; }
+      .section-pane.active { display: block; }
+
+      /* ============ Skeletons ============ */
+      .skeleton-item {
+        background: #fff;
+        border-radius: var(--radius-md);
+        padding: 0.9rem 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+        border: 1px solid var(--pink-soft);
+      }
+      .skel-img {
+        width: 56px;
+        height: 56px;
+        border-radius: 10px;
+        flex-shrink: 0;
+      }
+      .skel-line {
+        height: 11px;
+        border-radius: 6px;
+        margin-bottom: 0.45rem;
+      }
+      .skel-img, .skel-line {
+        background: linear-gradient(90deg, var(--pink-soft) 25%, #fdeef6 37%, var(--pink-soft) 63%);
+        background-size: 400% 100%;
+        animation: shimmer 1.4s ease infinite;
+      }
+      .skel-line.w-60 { width: 60%; }
+      .skel-line.w-40 { width: 40%; }
+      .skel-grow { flex: 1; }
+
+      .empty-state {
+        text-align: center;
+        padding: 3rem 1.5rem;
+      }
+      .empty-state .icon { font-size: 2.5rem; color: var(--pink-soft); margin-bottom: 0.6rem; }
+      .empty-state h6 { font-weight: 700; color: var(--ink); margin-bottom: 0.3rem; font-family: "Poppins", sans-serif; }
+      .empty-state p { color: var(--ink-soft); font-size: 0.88rem; margin: 0; }
+
+      /* ============ Toast ============ */
+      .toast-stack {
+        position: fixed;
+        top: 88px;
+        right: 1rem;
+        z-index: 1080;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .toast-card {
+        background: #fff;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-hover);
+        padding: 0.9rem 1.1rem;
+        min-width: 270px;
+        max-width: 320px;
+        display: flex;
+        gap: 0.7rem;
+        align-items: flex-start;
+        border-left: 5px solid var(--pink-primary);
+        transform: translateX(130%);
+        opacity: 0;
+        transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+      }
+      .toast-card.show { transform: translateX(0); opacity: 1; }
+      .toast-card.error { border-left-color: #b3261e; }
+      .toast-card .toast-icon { font-size: 1.3rem; line-height: 1; margin-top: 0.1rem; }
+      .toast-card.error .toast-icon { color: #b3261e; }
+      .toast-card:not(.error) .toast-icon { color: var(--pink-primary); }
+      .toast-card .toast-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 0.1rem; }
+      .toast-card .toast-msg { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.35; }
+
+      /* ============ Footer ============ */
+      .footer-shop {
+        margin-top: 3rem;
+        padding: 1.75rem 0 2.25rem;
+        text-align: center;
+        border-top: 1px dashed var(--pink-soft);
+        color: var(--ink-soft);
+        font-size: 0.85rem;
+      }
+      .footer-shop strong { color: var(--ink); }
+
+      @keyframes shimmer {
+        0% { background-position: 100% 0; }
+        100% { background-position: 0 0; }
+      }
+      @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .fade-in { opacity: 0; animation: fadeInUp 0.5s ease forwards; }
+    </style>
+  </head>
+  <body>
+
+    <nav class="navbar-shop">
+      <div class="container d-flex align-items-center justify-content-between">
+        <a href="#" class="d-flex align-items-center gap-2 text-decoration-none">
+          <img src="assets/logo.png" alt="SA Parties Logo" class="brand-logo-img" onerror="this.style.display='none'" />
+          <div>
+            <div class="brand-text">SA <span class="accent">Parties</span></div>
+            <div class="brand-tagline">Admin Portal</div>
+          </div>
+        </a>
+        <div id="nav-actions">
+          <a class="btn-back" href="/index.html">
+            <i class="bi bi-arrow-left"></i> Back to Shop
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container" id="login-box">
+      <div class="login-card">
+        <div class="login-card-header">
+          <div class="login-icon-circle">
+            <i class="bi bi-shield-lock-fill"></i>
+          </div>
+          <h3>Admin Login</h3>
+          <p>Enter your credentials to access the control panel</p>
+        </div>
+        <div class="login-card-body">
+          <form id="login-form">
+            <div class="mb-3">
+              <label class="form-label">Username</label>
+              <input type="text" id="login-user" class="form-control-pink" placeholder="Enter username" required />
+            </div>
+            <div class="mb-4">
+              <label class="form-label">Password</label>
+              <input type="password" id="login-pass" class="form-control-pink" placeholder="Enter password" required />
+            </div>
+            <button type="submit" class="btn-login">
+              <i class="bi bi-box-arrow-in-right me-2"></i>Access Admin Portal
+            </button>
+          </form>
+          <div class="login-note">
+            <i class="bi bi-shield-check"></i>
+            Secure admin access only
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="admin-dashboard">
+
+      <section class="admin-hero">
+        <div class="container d-flex justify-content-between align-items-center flex-wrap gap-3">
+          <div>
+            <span class="admin-hero-eyebrow"><i class="bi bi-gear-fill"></i> Admin Control Center</span>
+            <h1>SA <span class="highlight">Parties</span> Dashboard</h1>
+            <p>Manage products, track orders, and fulfill shipments efficiently.</p>
+          </div>
+          <button class="btn-logout" onclick="logoutAdmin()">
+            <i class="bi bi-box-arrow-right"></i> Logout
+          </button>
+        </div>
+      </section>
+
+      <div class="container pb-5">
+        <div class="row g-4">
+          
+          <div class="col-md-3">
+            <div class="nav-card">
+              <h6 class="text-uppercase small fw-bold mb-3 text-muted tracking-wide">Menu Options</h6>
+              <a href="#" class="nav-link-pink active" onclick="switchPane('inventory-pane', this)">
+                <i class="bi bi-box-seam-fill"></i> Products Info
+              </a>
+              <a href="#" class="nav-link-pink" onclick="switchPane('pending-pane', this)">
+                <i class="bi bi-clock-fill"></i> Pending Orders <span id="badge-pending-count" class="badge bg-danger ms-auto rounded-pill">0</span>
+              </a>
+              <a href="#" class="nav-link-pink" onclick="switchPane('shipped-pane', this)">
+                <i class="bi bi-truck"></i> Shipped Out
+              </a>
+              <a href="#" class="nav-link-pink" onclick="switchPane('delivered-pane', this)">
+                <i class="bi bi-check-circle-fill"></i> Delivered Jobs
+              </a>
+            </div>
+          </div>
+
+          <div class="col-md-9">
+
+            <div id="inventory-pane" class="section-pane active">
+              <div class="row g-4">
+                <div class="col-lg-5">
+                  <h2 class="section-title" id="form-panel-title">Add Product</h2>
+                  <p class="section-subtitle">Fill details to deploy items into live market.</p>
+                  
+                  <div class="panel-card">
+                    <div class="panel-card-header" id="form-header-bg">
+                      <i class="bi bi-plus-circle-fill fs-5" id="form-icon"></i>
+                      <h4 id="form-title-text">New Product</h4>
+                    </div>
+                    <div class="panel-card-body">
+                      <form id="admin-product-form" enctype="multipart/form-data">
+                        <input type="hidden" id="edit-product-id" value="" />
+                        
+                        <div class="form-floating mb-3">
+                          <input type="text" id="prod-name" class="form-control" placeholder="Product Name" required />
+                          <label for="prod-name"><i class="bi bi-tag me-1"></i>Product Name</label>
+                        </div>
+                        <div class="form-floating mb-3">
+                          <textarea id="prod-desc" class="form-control" placeholder="Description"></textarea>
+                          <label for="prod-desc"><i class="bi bi-card-text me-1"></i>Description</label>
+                        </div>
+                        <div class="row g-3 mb-3">
+                          <div class="col-6">
+                            <div class="form-floating">
+                              <input type="number" id="prod-price" class="form-control" placeholder="Price" required />
+                              <label for="prod-price"><i class="bi bi-currency-rupee"></i>Price</label>
+                            </div>
+                          </div>
+                          <div class="col-6">
+                            <div class="form-floating">
+                              <input type="number" id="prod-stock" class="form-control" placeholder="Stock" required />
+                              <label for="prod-stock"><i class="bi bi-boxes"></i>Stock Qty</label>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="mb-4">
+                          <label class="form-label d-block mb-2">Product Image</label>
+                          <div class="file-upload-area" id="upload-area">
+                            <input type="file" id="prod-image" accept="image/*" />
+                            <i class="bi bi-cloud-upload upload-icon"></i>
+                            <div class="upload-text">Click to upload or drag & drop</div>
+                            <div class="upload-text" style="font-size:.76rem;margin-top:.2rem;">PNG, JPG, WEBP accepted</div>
+                            <div class="file-name" id="file-name-display"></div>
+                          </div>
+                        </div>
+
+                        <button type="submit" class="btn-upload" id="upload-btn">
+                          <i class="bi bi-rocket-takeoff-fill me-2"></i>Upload & Go Live
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-secondary w-100 rounded-3 mt-2 py-2" id="cancel-edit-btn" style="display: none;" onclick="clearEditState()">
+                          Cancel Editing Mode
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-lg-7">
+                  <h2 class="section-title">Current Inventory</h2>
+                  <p class="section-subtitle">All live items visible inside catalogs.</p>
+                  <div class="panel-card">
+                    <div class="panel-card-header">
+                      <i class="bi bi-boxes fs-5"></i>
+                      <h4>Product Inventory</h4>
+                    </div>
+                    <div class="panel-card-body">
+                      <div id="admin-products-preview" class="d-flex flex-column gap-3">
+                        </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="pending-pane" class="section-pane">
+              <h2 class="section-title text-danger">Pending Requests</h2>
+              <p class="section-subtitle">Incoming checkout requests processing pipeline.</p>
+              <div id="pending-orders-box">
+                </div>
+            </div>
+
+            <div id="shipped-pane" class="section-pane">
+              <h2 class="section-title text-warning">Shipped Out</h2>
+              <p class="section-subtitle">Items currently inside shipping couriers.</p>
+              <div id="shipped-orders-box">
+                </div>
+            </div>
+
+            <div id="delivered-pane" class="section-pane">
+              <h2 class="section-title text-success">Delivered Jobs</h2>
+              <p class="section-subtitle">Closed histories and completed deliveries.</p>
+              <div id="delivered-orders-box">
+                </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer-shop">
+      <div class="container">
+        🎈 <strong>SA Parties</strong> — making every celebration a little more colourful.
+      </div>
+    </footer>
+
+    <div id="toast-stack" class="toast-stack"></div>
+
+    <script src="admin.js"></script>
+  </body>
+</html>

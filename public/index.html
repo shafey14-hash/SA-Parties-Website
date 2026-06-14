@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SA Parties - Premium Party Supplies</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* ============ Design tokens ============ */
+      :root {
+        --pink-primary: #e0218a;
+        --pink-dark: #ad0a69;
+        --pink-light: #fff1f8;
+        --pink-soft: #fbdcee;
+        --yellow-accent: #ffd93d;
+        --blue-accent: #4fc3f7;
+        --ink: #2a1b2e;
+        --ink-soft: #8c7a92;
+        --radius-lg: 20px;
+        --radius-md: 14px;
+        --shadow-soft: 0 10px 30px -14px rgba(173, 10, 105, 0.28);
+        --shadow-hover: 0 18px 38px -12px rgba(173, 10, 105, 0.35);
+      }
+
+      * {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        color: var(--ink);
+        background-color: var(--pink-light);
+        background-image:
+          radial-gradient(rgba(224, 33, 138, 0.07) 1.5px, transparent 1.5px),
+          radial-gradient(rgba(79, 195, 247, 0.06) 1.5px, transparent 1.5px);
+        background-size:
+          42px 42px,
+          64px 64px;
+        background-position:
+          0 0,
+          22px 28px;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      .brand-text,
+      .section-title {
+        font-family: "Poppins", sans-serif;
+      }
+
+      /* ============ Navbar ============ */
+      .navbar-shop {
+        background: #ffffff;
+        padding: 0.75rem 0;
+        box-shadow: 0 4px 24px -10px rgba(173, 10, 105, 0.18);
+        position: sticky;
+        top: 0;
+        z-index: 1030;
+      }
+      .brand-logo-img {
+        height: 46px;
+        width: 46px;
+        object-fit: cover;
+        border-radius: 12px;
+        box-shadow: 0 4px 14px rgba(224, 33, 138, 0.3);
+      }
+      .brand-text {
+        font-weight: 800;
+        font-size: 1.4rem;
+        letter-spacing: -0.01em;
+        line-height: 1.1;
+        color: var(--ink);
+      }
+      .brand-text .accent {
+        color: var(--pink-primary);
+      }
+      .brand-tagline {
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      .btn-admin {
+        border: 1.5px solid var(--pink-primary);
+        color: var(--pink-primary);
+        background: transparent;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.85rem;
+        padding: 0.5rem 1.15rem;
+        transition: all 0.25s ease;
+        white-space: nowrap;
+      }
+      .btn-admin:hover {
+        background: var(--pink-primary);
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+      }
+
+      /* ============ Hero ============ */
+      .hero-banner {
+        background: linear-gradient(
+          120deg,
+          var(--pink-primary) 0%,
+          #c81d80 55%,
+          var(--pink-dark) 100%
+        );
+        color: #fff;
+        padding: 3rem 0 3.5rem;
+        border-radius: 0 0 40px 40px;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 2.75rem;
+      }
+      .hero-banner::before,
+      .hero-banner::after {
+        content: "";
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .hero-banner::before {
+        width: 260px;
+        height: 260px;
+        top: -120px;
+        right: -60px;
+      }
+      .hero-banner::after {
+        width: 180px;
+        height: 180px;
+        bottom: -90px;
+        right: 18%;
+        background: rgba(255, 217, 61, 0.12);
+      }
+      .hero-dot {
+        position: absolute;
+        border-radius: 50%;
+        background: var(--blue-accent);
+        opacity: 0.35;
+      }
+      .hero-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        background: rgba(255, 255, 255, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.28);
+        padding: 0.4rem 1rem;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        backdrop-filter: blur(6px);
+      }
+      .hero-title {
+        font-weight: 800;
+        font-size: clamp(1.9rem, 4vw, 2.85rem);
+        line-height: 1.15;
+        margin-top: 0.9rem;
+      }
+      .hero-title .highlight {
+        color: var(--yellow-accent);
+      }
+      .hero-subtitle {
+        color: rgba(255, 255, 255, 0.85);
+        max-width: 540px;
+        margin-top: 0.6rem;
+        font-size: 1.02rem;
+      }
+
+      /* ============ Section title ============ */
+      .section-title {
+        font-weight: 800;
+        position: relative;
+        padding-bottom: 0.65rem;
+        margin-bottom: 0.4rem;
+      }
+      .section-title::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 52px;
+        height: 5px;
+        border-radius: 4px;
+        background: linear-gradient(
+          90deg,
+          var(--pink-primary),
+          var(--yellow-accent)
+        );
+      }
+      .section-subtitle {
+        color: var(--ink-soft);
+        font-size: 0.95rem;
+        margin-bottom: 1.75rem;
+      }
+
+      /* ============ Product cards ============ */
+      .product-card {
+        border: none;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        background: #fff;
+        box-shadow: 0 8px 22px -14px rgba(42, 27, 46, 0.35);
+        transition:
+          transform 0.35s ease,
+          box-shadow 0.35s ease;
+        opacity: 0;
+        animation: fadeInUp 0.55s ease forwards;
+      }
+      .product-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-hover);
+      }
+      .product-card .img-wrap {
+        overflow: hidden;
+        position: relative;
+      }
+      .product-card .img-wrap img {
+        height: 200px;
+        width: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+        display: block;
+      }
+      .product-card:hover .img-wrap img {
+        transform: scale(1.08);
+      }
+
+      .price-tag {
+        color: var(--pink-primary);
+        font-weight: 800;
+        font-size: 1.3rem;
+      }
+      .price-tag small {
+        font-size: 0.7rem;
+        font-weight: 700;
+        color: var(--ink-soft);
+        vertical-align: middle;
+      }
+      .stock-badge {
+        font-weight: 600;
+        font-size: 0.75rem;
+        border-radius: 50px;
+        padding: 0.35rem 0.75rem;
+        background: var(--pink-light);
+        color: var(--pink-dark);
+        border: 1px solid var(--pink-soft);
+      }
+      .stock-badge.low {
+        background: #fff8e1;
+        color: #946d00;
+        border-color: #ffe8a8;
+      }
+      .stock-badge.out {
+        background: #fbe7ea;
+        color: #b3261e;
+        border-color: #f6c9cf;
+      }
+
+      .btn-buy {
+        background: linear-gradient(
+          135deg,
+          var(--pink-primary),
+          var(--pink-dark)
+        );
+        border: none;
+        color: #fff;
+        font-weight: 700;
+        border-radius: 12px;
+        padding: 0.6rem;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease,
+          opacity 0.2s ease;
+      }
+      .btn-buy:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+      }
+      .btn-buy:disabled {
+        background: #e9dfe6;
+        color: #ad9ca8;
+        opacity: 1;
+      }
+
+      /* ============ Checkout "ticket" card ============ */
+      .checkout-card {
+        background: #fff;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-soft);
+        position: relative;
+      }
+      .checkout-card.is-sticky {
+        position: sticky;
+        top: 92px;
+      }
+      .checkout-header {
+        background: linear-gradient(
+          135deg,
+          var(--pink-primary),
+          var(--pink-dark)
+        );
+        color: #fff;
+        padding: 1.15rem 1.5rem;
+        border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .checkout-header h4 {
+        margin: 0;
+        font-weight: 700;
+        font-size: 1.1rem;
+      }
+      .checkout-summary {
+        padding: 1.25rem 1.5rem;
+        background: var(--pink-light);
+        border-radius: 0 0 var(--radius-md) var(--radius-md);
+      }
+      .checkout-summary .label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+      }
+      .checkout-summary .item-name {
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: var(--ink);
+        margin: 0.2rem 0 0.4rem;
+      }
+      .checkout-total {
+        font-weight: 800;
+        color: var(--pink-primary);
+        font-size: 1.15rem;
+      }
+
+      .ticket-perforation {
+        position: relative;
+        border-top: 2px dashed var(--pink-soft);
+        margin: 0 1.5rem;
+      }
+      .ticket-perforation::before,
+      .ticket-perforation::after {
+        content: "";
+        position: absolute;
+        top: -13px;
+        width: 26px;
+        height: 26px;
+        background: var(--pink-light);
+        border-radius: 50%;
+      }
+      .ticket-perforation::before {
+        left: -1.5rem;
+        margin-left: -13px;
+      }
+      .ticket-perforation::after {
+        right: -1.5rem;
+        margin-right: -13px;
+      }
+
+      .checkout-form {
+        padding: 1.4rem 1.5rem 1.6rem;
+      }
+
+      .form-floating > .form-control,
+      .form-floating > textarea.form-control {
+        border: 1.5px solid var(--pink-soft);
+        border-radius: 12px;
+      }
+      .form-floating > .form-control:focus {
+        border-color: var(--pink-primary);
+        box-shadow: 0 0 0 0.2rem rgba(224, 33, 138, 0.14);
+      }
+      .form-floating > label {
+        color: var(--ink-soft);
+      }
+      textarea.form-control {
+        min-height: 92px;
+      }
+
+      .btn-confirm {
+        background: linear-gradient(
+          135deg,
+          var(--pink-primary),
+          var(--pink-dark)
+        );
+        border: none;
+        border-radius: 12px;
+        font-weight: 700;
+        padding: 0.9rem;
+        letter-spacing: 0.02em;
+        transition:
+          transform 0.2s ease,
+          box-shadow 0.2s ease;
+      }
+      .btn-confirm:not(:disabled):hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-hover);
+      }
+      .btn-confirm:disabled {
+        background: #e9dfe6;
+        color: #ad9ca8;
+        cursor: not-allowed;
+      }
+
+      .cod-note {
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+        display: flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-top: 0.85rem;
+      }
+
+      /* ============ Loading skeletons ============ */
+      .skeleton-card {
+        border-radius: var(--radius-lg);
+        background: #fff;
+        overflow: hidden;
+        box-shadow: 0 8px 22px -14px rgba(42, 27, 46, 0.2);
+      }
+      .skeleton-img,
+      .skeleton-line {
+        background: linear-gradient(
+          90deg,
+          var(--pink-soft) 25%,
+          #fdeef6 37%,
+          var(--pink-soft) 63%
+        );
+        background-size: 400% 100%;
+        animation: shimmer 1.4s ease infinite;
+      }
+      .skeleton-img {
+        height: 200px;
+      }
+      .skeleton-line {
+        height: 13px;
+        border-radius: 6px;
+        margin: 0.85rem 1rem;
+      }
+      .skeleton-line.w-60 {
+        width: 60%;
+      }
+      .skeleton-line.w-40 {
+        width: 40%;
+      }
+
+      /* ============ Empty state ============ */
+      .empty-state {
+        text-align: center;
+        padding: 3.5rem 1.5rem;
+        background: #fff;
+        border-radius: var(--radius-lg);
+        box-shadow: 0 8px 22px -14px rgba(42, 27, 46, 0.2);
+      }
+      .empty-state .icon {
+        font-size: 2.75rem;
+        color: var(--pink-soft);
+        margin-bottom: 0.75rem;
+      }
+      .empty-state h5 {
+        font-weight: 700;
+      }
+      .empty-state p {
+        color: var(--ink-soft);
+        margin-bottom: 0;
+      }
+
+      /* ============ Toasts ============ */
+      .toast-stack {
+        position: fixed;
+        top: 88px;
+        right: 1rem;
+        z-index: 1080;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+      }
+      .toast-card {
+        background: #fff;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-hover);
+        padding: 0.9rem 1.1rem;
+        min-width: 270px;
+        max-width: 320px;
+        display: flex;
+        gap: 0.7rem;
+        align-items: flex-start;
+        border-left: 5px solid var(--pink-primary);
+        transform: translateX(130%);
+        opacity: 0;
+        transition:
+          transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+          opacity 0.3s ease;
+      }
+      .toast-card.show {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      .toast-card.error {
+        border-left-color: #b3261e;
+      }
+      .toast-card .toast-icon {
+        font-size: 1.35rem;
+        line-height: 1;
+        margin-top: 0.1rem;
+      }
+      .toast-card.error .toast-icon {
+        color: #b3261e;
+      }
+      .toast-card:not(.error) .toast-icon {
+        color: var(--pink-primary);
+      }
+      .toast-card .toast-title {
+        font-weight: 700;
+        font-size: 0.92rem;
+        margin-bottom: 0.1rem;
+      }
+      .toast-card .toast-msg {
+        font-size: 0.82rem;
+        color: var(--ink-soft);
+        line-height: 1.35;
+      }
+
+      /* ============ Footer ============ */
+      .footer-shop {
+        margin-top: 3rem;
+        padding: 1.75rem 0 2.25rem;
+        text-align: center;
+        border-top: 1px dashed var(--pink-soft);
+        color: var(--ink-soft);
+        font-size: 0.85rem;
+      }
+      .footer-shop strong {
+        color: var(--ink);
+      }
+
+      /* ============ Animations ============ */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes shimmer {
+        0% {
+          background-position: 100% 0;
+        }
+        100% {
+          background-position: 0 0;
+        }
+      }
+
+      @media (max-width: 991.98px) {
+        .checkout-card.is-sticky {
+          position: static;
+          top: auto;
+          margin-top: 1rem;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.001ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.001ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar-shop">
+      <div class="container d-flex align-items-center justify-content-between">
+        <a
+          href="#"
+          class="d-flex align-items-center gap-2 text-decoration-none"
+        >
+          <img
+            src="assets/logo.png"
+            alt="SA Parties Logo"
+            class="brand-logo-img"
+            onerror="this.style.display = 'none'"
+          />
+          <div>
+            <div class="brand-text">SA <span class="accent">Parties</span></div>
+            <div class="brand-tagline">Online Shop</div>
+          </div>
+        </a>
+        <a class="btn-admin" href="/admin.html">
+          <i class="bi bi-gear-fill me-1"></i> Admin Portal
+        </a>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero-banner">
+      <span
+        class="hero-dot"
+        style="width: 14px; height: 14px; top: 34px; left: 8%"
+      ></span>
+      <span
+        class="hero-dot"
+        style="
+          width: 9px;
+          height: 9px;
+          top: 70px;
+          left: 38%;
+          background: var(--yellow-accent);
+          opacity: 0.5;
+        "
+      ></span>
+      <span
+        class="hero-dot"
+        style="width: 11px; height: 11px; top: 24px; left: 62%"
+      ></span>
+      <div class="container">
+        <span class="hero-eyebrow"
+          ><i class="bi bi-truck"></i> Cash on Delivery Available</span
+        >
+        <h1 class="hero-title">
+          Bring the <span class="highlight">Party</span> Home
+        </h1>
+        <p class="hero-subtitle">
+          Hand-picked decorations, balloons &amp; celebration essentials —
+          packed with care and delivered straight to your door.
+        </p>
+      </div>
+    </section>
+
+    <div class="container pb-5">
+      <div class="row g-4">
+        <!-- Products -->
+        <div class="col-lg-8">
+          <h2 class="section-title">Our Premium Products</h2>
+          <p class="section-subtitle">
+            Pick a favourite below — we'll take care of the rest.
+          </p>
+          <div id="shop-products-container" class="row g-3">
+            <!-- Skeleton loaders -->
+            <div class="col-md-6">
+              <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-line w-60"></div>
+                <div class="skeleton-line w-40"></div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-line w-60"></div>
+                <div class="skeleton-line w-40"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Checkout -->
+        <div class="col-lg-4">
+          <div class="checkout-card is-sticky">
+            <div class="checkout-header">
+              <i class="bi bi-ticket-perforated-fill fs-5"></i>
+              <h4>Checkout Details</h4>
+            </div>
+            <div class="checkout-summary">
+              <div class="label">Selected Item</div>
+              <div id="cart-item-name" class="item-name">None selected yet</div>
+              <div class="checkout-total">
+                Total: Rs. <span id="cart-item-price">0</span>
+              </div>
+            </div>
+
+            <div class="ticket-perforation"></div>
+
+            <form id="customer-checkout-form" class="checkout-form">
+              <div class="form-floating mb-3">
+                <input
+                  type="text"
+                  id="cust-name"
+                  class="form-control"
+                  placeholder="Your Name"
+                  required
+                />
+                <label for="cust-name"
+                  ><i class="bi bi-person me-1"></i>Your Name</label
+                >
+              </div>
+              <div class="form-floating mb-3">
+                <input
+                  type="tel"
+                  id="cust-phone"
+                  class="form-control"
+                  placeholder="Phone Number"
+                  required
+                />
+                <label for="cust-phone"
+                  ><i class="bi bi-telephone me-1"></i>Phone Number</label
+                >
+              </div>
+              <div class="form-floating mb-3">
+                <textarea
+                  id="cust-address"
+                  class="form-control"
+                  placeholder="Full Shipping Address"
+                  required
+                ></textarea>
+                <label for="cust-address"
+                  ><i class="bi bi-geo-alt me-1"></i>Full Shipping
+                  Address</label
+                >
+              </div>
+              <button
+                type="submit"
+                id="order-btn"
+                class="btn btn-confirm w-100 text-white"
+                disabled
+              >
+                <i class="bi bi-bag-check-fill me-2"></i>Confirm Order (Cash on
+                Delivery)
+              </button>
+              <div class="cod-note">
+                <i class="bi bi-shield-check"></i>
+                Pay easily in cash when your order arrives at your door.
+              </div>
+            </form>
+          </div>
+          <button
+            class="btn btn-primary"
+            data-bs-toggle="modal"
+            data-bs-target="#cartModal"
+          >
+            View Cart
+          </button>
+
+          <div class="modal fade" id="cartModal" tabindex="-1">
+            <div class="modal-dialog">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h5 class="modal-title">Your Cart</h5>
+                </div>
+                <div class="modal-body" id="cart-items-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-shop">
+      <div class="container">
+        🎈 <strong>SA Parties</strong> — making every celebration a little more
+        colourful.
+      </div>
+    </footer>
+
+    <!-- Toast notifications -->
+    <div id="toast-stack" class="toast-stack"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
